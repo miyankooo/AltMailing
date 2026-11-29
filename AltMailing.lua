@@ -4,7 +4,6 @@
 local addonName = ...
 
 local TITLE = C_AddOns.GetAddOnMetadata(addonName, "Title")
-local ICON = 16
 local STAR, STAR_OFF = "auctionhouse-icon-favorite", "auctionhouse-icon-favorite-off"
 -- Room at a row's right end for the star and the remove button, as Blizzard widens a row for icons there
 -- (Blizzard_Menu/MenuTemplates.lua:531).
@@ -52,11 +51,11 @@ local function Prefill()
 end
 
 -- A row's star and remove button, as Edit Mode's layout dropdown puts its gear and delete buttons
--- (Blizzard_EditMode/Shared/EditModeManager.lua:1408-1423). The star always shows, filled on the favorite. The
+-- (Blizzard_EditMode/Shared/EditModeManager.lua:1410-1423). The star always shows, filled on the favorite. The
 -- remove button shows on hover, left of it.
 local function AttachStar(button, name)
   local favorite = name == db.favorite
-  local star = MenuTemplates.AttachBasicButton(button, ICON, ICON)
+  local star = MenuTemplates.AttachBasicButton(button)
   star:SetNormalAtlas(favorite and STAR or STAR_OFF)
   star:SetHighlightAtlas(favorite and STAR or STAR_OFF, "ADD")
   MenuTemplates.SetUtilityButtonAnchor(star, MenuVariants.GearButtonAnchor, button)
@@ -103,6 +102,10 @@ local function Generate(_, root)
   end
   for _, name in ipairs(names) do
     local radio = root:CreateRadio(Label(name), IsInTo, Fill, name)
+    radio:SetTooltip(function(tooltip)
+      GameTooltip_SetTitle(tooltip, name)
+      GameTooltip_AddNormalLine(tooltip, "Fills in the To: box.")
+    end)
     radio:AddInitializer(function(button)
       button.fontString:SetWidth(button.fontString:GetWidth() + ROW_RESERVE)
       AttachRemove(button, name, AttachStar(button, name))
@@ -149,7 +152,6 @@ local function AttachTip(target, text, targetPoint)
     tip:Show()
   end
   target:HookScript("OnShow", ShowTip)
-  if target:IsVisible() then ShowTip() end
 
   local function Retire()
     if tip and tip.info then tip:Acknowledge() else db.tipSeen = true end
@@ -199,7 +201,7 @@ end)
 
 SLASH_ALTMAILING1, SLASH_ALTMAILING2 = "/altmailing", "/am"
 SlashCmdList.ALTMAILING = function(message)
-  local command = strtrim(message or ""):lower()
+  local command = strtrim(message):lower()
   if command == "" or command == "help" or command == "?" then
     Print("Open the Send Mail tab and click the arrow next to To: to pick an alt. "
       .. "Type /am intro to see the welcome line and the tip again, or /am help for this list.")
