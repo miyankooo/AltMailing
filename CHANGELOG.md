@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.2](https://github.com/miyankooo/AltMailing/compare/v1.0.1...v1.0.2) (2026-11-30)
+
+
+### Bug Fixes
+
+* show the sealed letter icon ([6847b67](https://github.com/miyankooo/AltMailing/commit/6847b67b5219f9251790b5817d7c3edf5e873aa9))
+
 ## [1.0.1](https://github.com/miyankooo/AltMailing/compare/v1.0.0...v1.0.1) (2026-11-29)
 
 
