@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/miyankooo/AltMailing/compare/v1.0.2...v1.1.0) (2026-12-06)
+
+
+### Features
+
+* suggest saved names first while typing in To: ([3b54cb9](https://github.com/miyankooo/AltMailing/commit/3b54cb988ec48274471e4bbced4bfb4daed41905))
+
 ## [1.0.2](https://github.com/miyankooo/AltMailing/compare/v1.0.1...v1.0.2) (2026-11-30)
 
 
