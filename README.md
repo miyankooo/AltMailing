@@ -20,6 +20,7 @@ Pick any of your alts from an arrow next to the mail To: box, with your favorite
 - Click an alt's star to make it your favorite, click it again to clear it
 - Hover an alt and click its X to take it off the list
 - Type any name into To: and pick Add in the list to keep it
+- Typing in To: suggests the names on your list first, then Blizzard's usual matches, and fills in the best one
 - Replies keep the sender's name
 
 ## Quick start
@@ -34,6 +35,7 @@ Pick any of your alts from an arrow next to the mail To: box, with your favorite
 
 ## Good to know
 
-- Typing in To: keeps Blizzard's own suggestions, which already rank your alts above everyone else
+- Suggestions match the start of a name or a surname, and keep the keys of Blizzard's own list: Tab and the arrows walk them, Enter or a click picks one, Escape closes them
+- A name you type that matches nothing stays as you typed it
 - The character you are on never shows in its own list
 - A removed alt comes back the next time it opens a mailbox
